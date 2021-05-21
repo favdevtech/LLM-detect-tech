@@ -186,6 +186,7 @@ exports[`<AddEscrowForm /> should match snapshot 1`] = `
         <input
           autocomplete="off"
           class="c3"
+          data-testid="amount"
           id="amount-id"
           min="0"
           name="amount"

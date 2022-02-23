@@ -1,13 +1,13 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`parse account 1`] = `
+exports[`monitor parse account 1`] = `
 Object {
   "address": "oasis1qq3xrq0urs8qcffhvmhfhz4p0mu7ewc8rscnlwxe",
   "liquid_balance": 756455428396,
 }
 `;
 
-exports[`parse monitor validators 1`] = `
+exports[`monitor parse validators 1`] = `
 Array [
   Object {
     "address": "oasis1qq3xrq0urs8qcffhvmhfhz4p0mu7ewc8rscnlwxe",
@@ -20,7 +20,7 @@ Array [
     },
     "name": "s",
     "rank": 1,
-    "status": "inactive",
+    "status": "active",
   },
   Object {
     "address": "oasis1qqekv2ymgzmd8j2s2u7g0hhc7e77e654kvwqtjwm",

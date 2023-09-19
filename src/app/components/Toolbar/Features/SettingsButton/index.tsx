@@ -3,14 +3,16 @@
  * SettingsButton
  *
  */
+import { useNavigate } from 'react-router-dom'
 import { Box } from 'grommet/es6/components/Box'
 import { Button } from 'grommet/es6/components/Button'
 import { ResponsiveContext } from 'grommet/es6/contexts/ResponsiveContext'
 import { Close } from 'grommet-icons/es6/icons/Close'
 import React, { memo, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { selectAddress, selectHasAccounts } from 'app/state/wallet/selectors'
-
+import { selectIsLockableOrCloseable } from 'app/state/selectIsLockableOrCloseable'
+import { persistActions } from 'app/state/persist'
 import { AccountSelector } from '../AccountSelector'
 import { JazzIcon } from '../../../JazzIcon'
 import { sidebarSmallSizeLogo, sidebarMediumSizeLogo } from '../../../../../styles/theme/elementSizes'
@@ -26,11 +28,21 @@ import { Settings } from '../Settings'
 
 export const SettingsButton = memo(() => {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+  const isLockableOrCloseable = useSelector(selectIsLockableOrCloseable)
   const walletHasAccounts = useSelector(selectHasAccounts)
   const address = useSelector(selectAddress)
   const [layerVisibility, setLayerVisibility] = useState(false)
   const isMobile = React.useContext(ResponsiveContext) === 'small'
   const hideLayer = () => setLayerVisibility(false)
+  const handleOnActive = (index: number) => {
+    // when Lock/Close tab is clicked
+    if (index === 3) {
+      navigate('/')
+      dispatch(persistActions.lockAsync())
+    }
+  }
   if (!walletHasAccounts) {
     return null
   }
@@ -69,7 +81,7 @@ export const SettingsButton = memo(() => {
                 icon={<Close size="18px" />}
               />
             </Box>
-            <Tabs alignControls="start">
+            <Tabs alignControls="start" onActive={handleOnActive}>
               <Tab title={t('toolbar.settings.myAccountsTab', 'My Accounts')}>
                 <AccountSelector closeHandler={hideLayer} />
               </Tab>
@@ -82,6 +94,16 @@ export const SettingsButton = memo(() => {
               <Tab data-testid="toolbar-contacts-settings" title={t('toolbar.settings.settings', 'Settings')}>
                 <Settings />
               </Tab>
+              {(isLockableOrCloseable === 'closeable' || isLockableOrCloseable === 'lockable') &&
+                isMobile && (
+                  <Tab
+                    title={
+                      isLockableOrCloseable === 'closeable'
+                        ? t('toolbar.settings.closeWallet', 'Close Wallet')
+                        : t('toolbar.settings.lock', 'Lock')
+                    }
+                  ></Tab>
+                )}
             </Tabs>
           </Box>
         </ResponsiveLayer>

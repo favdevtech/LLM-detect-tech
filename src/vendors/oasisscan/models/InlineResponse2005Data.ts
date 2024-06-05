@@ -14,10 +14,10 @@
 
 import { exists, mapValues } from '../runtime';
 import {
-    DebondingDelegationRow,
-    DebondingDelegationRowFromJSON,
-    DebondingDelegationRowFromJSONTyped,
-    DebondingDelegationRowToJSON,
+    DelegationRow,
+    DelegationRowFromJSON,
+    DelegationRowFromJSONTyped,
+    DelegationRowToJSON,
 } from './';
 
 /**
@@ -28,10 +28,10 @@ import {
 export interface InlineResponse2005Data {
     /**
      * 
-     * @type {Array<DebondingDelegationRow>}
+     * @type {Array<DelegationRow>}
      * @memberof InlineResponse2005Data
      */
-    list: Array<DebondingDelegationRow>;
+    list: Array<DelegationRow>;
     /**
      * 
      * @type {number}
@@ -68,7 +68,7 @@ export function InlineResponse2005DataFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'list': ((json['list'] as Array<any>).map(DebondingDelegationRowFromJSON)),
+        'list': ((json['list'] as Array<any>).map(DelegationRowFromJSON)),
         'page': json['page'],
         'size': json['size'],
         'maxPage': json['maxPage'],
@@ -85,7 +85,7 @@ export function InlineResponse2005DataToJSON(value?: InlineResponse2005Data | nu
     }
     return {
         
-        'list': ((value.list as Array<any>).map(DebondingDelegationRowToJSON)),
+        'list': ((value.list as Array<any>).map(DelegationRowToJSON)),
         'page': value.page,
         'size': value.size,
         'maxPage': value.maxPage,

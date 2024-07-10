@@ -14,10 +14,10 @@
 
 import { exists, mapValues } from '../runtime';
 import {
-    RuntimeTransactionInfoRow,
-    RuntimeTransactionInfoRowFromJSON,
-    RuntimeTransactionInfoRowFromJSONTyped,
-    RuntimeTransactionInfoRowToJSON,
+    InlineResponse2003Data,
+    InlineResponse2003DataFromJSON,
+    InlineResponse2003DataFromJSONTyped,
+    InlineResponse2003DataToJSON,
 } from './';
 
 /**
@@ -34,10 +34,10 @@ export interface InlineResponse2003 {
     code: number;
     /**
      * 
-     * @type {RuntimeTransactionInfoRow}
+     * @type {InlineResponse2003Data}
      * @memberof InlineResponse2003
      */
-    data: RuntimeTransactionInfoRow;
+    data: InlineResponse2003Data;
 }
 
 export function InlineResponse2003FromJSON(json: any): InlineResponse2003 {
@@ -51,7 +51,7 @@ export function InlineResponse2003FromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'code': json['code'],
-        'data': json['data'],
+        'data': InlineResponse2003DataFromJSON(json['data']),
     };
 }
 
@@ -65,7 +65,7 @@ export function InlineResponse2003ToJSON(value?: InlineResponse2003 | null): any
     return {
         
         'code': value.code,
-        'data': value.data,
+        'data': InlineResponse2003DataToJSON(value.data),
     };
 }
 
